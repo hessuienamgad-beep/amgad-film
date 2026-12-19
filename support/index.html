@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ادعم القناة — دكتور أمجد حسين</title>
+<meta name="description" content="ادعم قناة دكتور أمجد حسين عبر فودافون كاش.">
+<meta name="theme-color" content="#0a0d0b">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #0a0d0b; color: #f4efe6;
+    font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
+    padding: 28px 18px;
+  }
+  main { width: 100%; max-width: 460px; }
+  h1 { font-size: 28px; line-height: 1.4; margin: 0 0 12px; font-weight: 700; text-align: center; }
+  .lead { margin: 0 0 26px; color: #c9c2b4; font-size: 16px; line-height: 1.9; text-align: center; }
+  .card {
+    background: #11150f; border: 1px solid #242a20; border-radius: 16px;
+    padding: 20px 18px; margin: 0 0 26px; text-align: center;
+  }
+  .card .label { font-size: 14px; color: #8f8878; margin-bottom: 8px; letter-spacing: .3px; }
+  .num {
+    direction: ltr; display: inline-block; font-size: 34px; font-weight: 700;
+    letter-spacing: 2px; color: #d4af69; margin: 2px 0 16px;
+    font-variant-numeric: tabular-nums;
+  }
+  button.copy {
+    display: block; width: 100%; padding: 15px 18px; border: 0; border-radius: 12px;
+    background: #d4af69; color: #1a1206; font-size: 18px; font-weight: 700;
+    font-family: inherit; cursor: pointer;
+  }
+  button.copy:active { transform: translateY(1px); }
+  button.copy.done { background: #2f6b4f; color: #eafaf1; }
+  h2 { font-size: 18px; margin: 0 0 12px; font-weight: 700; }
+  ol { margin: 0 0 24px; padding: 0 20px 0 0; color: #c9c2b4; font-size: 16px; line-height: 2; }
+  ol li { margin-bottom: 6px; }
+  .note { font-size: 13px; color: #8f8878; line-height: 1.9; margin: 0 0 24px; }
+  .rule { height: 1px; background: #1e241c; margin: 0 0 22px; }
+  .links { display: flex; flex-direction: column; gap: 10px; text-align: center; }
+  .links a {
+    display: block; padding: 14px 18px; border-radius: 12px; text-decoration: none;
+    border: 1px solid #2a3126; color: #e9e2d4; font-size: 16px;
+  }
+  .links a.wa { border-color: #2f6b4f; color: #b9e6cd; }
+</style>
+<link rel="canonical" href="https://hessuienamgad-beep.github.io/amgad-film/support/">
+</head>
+<body>
+<main>
+  <h1>ادعم القناة</h1>
+  <p class="lead">دعمك يساعد على إنتاج الحلقات القادمة وتطوير القناة. أي مبلغ يصلني مباشرة.</p>
+
+  <div class="card">
+    <div class="label">فودافون كاش</div>
+    <div class="num" id="num">01024847509</div>
+    <button class="copy" id="copy" type="button">انسخ الرقم</button>
+  </div>
+
+  <h2>طريقة التحويل في ثلاث خطوات</h2>
+  <ol>
+    <li>افتح تطبيق «فودافون كاش» على هاتفك.</li>
+    <li>اختر «تحويل» ثم أدخل الرقم <span dir="ltr">01024847509</span>.</li>
+    <li>أدخل المبلغ وأكّد العملية، وسيصلك إشعار بالتحويل.</li>
+  </ol>
+
+  <p class="note">التحويل يتم من خلال تطبيق فودافون كاش نفسه. هذه الصفحة لا تستقبل أي مبلغ، ولا تطلب أي بيانات أو كلمات مرور.</p>
+
+  <div class="rule"></div>
+
+  <div class="links">
+    <a class="wa" href="https://wa.me/201024847509" rel="noopener">للتواصل عبر واتساب</a>
+    <a href="/">رجوع إلى صفحة الفيلم</a>
+  </div>
+</main>
+<script>
+(function () {
+  var num = "01024847509";
+  var btn = document.getElementById("copy");
+  function flash() {
+    btn.textContent = "تم النسخ ✓";
+    btn.classList.add("done");
+    setTimeout(function () { btn.textContent = "انسخ الرقم"; btn.classList.remove("done"); }, 2200);
+  }
+  function fallback() {
+    var t = document.createElement("textarea");
+    t.value = num; t.setAttribute("readonly", "");
+    t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); flash(); } catch (e) {
+      btn.textContent = "الرقم: " + num;
+    }
+    document.body.removeChild(t);
+  }
+  btn.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(flash, fallback);
+    } else { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
