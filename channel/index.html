@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قناة دكتور أمجد</title>
+<meta name="description" content="قناة دكتور أمجد حسين — البث المستمر.">
+<meta name="theme-color" content="#0a0d0b">
+<style>
+  :root { color-scheme: dark; --gold: #d4af69; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif; color: #f4efe6; }
+  main { position: fixed; inset: 0; }
+  #tv { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+
+  header {
+    position: absolute; top: 0; left: 0; right: 0; z-index: 3;
+    display: flex; align-items: center; gap: 10px; padding: 12px 14px 30px;
+    background: linear-gradient(180deg, rgba(4,6,5,.94) 0%, rgba(4,6,5,.88) 58%, rgba(4,6,5,0) 100%);
+    pointer-events: none;
+  }
+  header .logo { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; }
+  header .who { flex: 1; min-width: 0; }
+  header .name { font-size: 15px; font-weight: 700; }
+  header .sub { font-size: 12px; color: #b9b1a1; margin-top: 1px; }
+  header .live { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: #ff8b8b; font-weight: 700; }
+  header .live i { width: 7px; height: 7px; border-radius: 50%; background: #ff4d4d; display: inline-block; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+  @media (prefers-reduced-motion: reduce) { header .live i { animation: none } }
+
+  header button {
+    pointer-events: auto; background: rgba(0,0,0,.45); border: 1px solid rgba(255,255,255,.3);
+    color: #f4efe6; border-radius: 50%; width: 44px; height: 44px; font-size: 17px;
+    font-family: inherit; cursor: pointer; flex: none;
+  }
+
+  /* controls sit well above the ticker band at the bottom of the film */
+  .controls {
+    position: absolute; left: 50%; transform: translateX(-50%);
+    bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+    z-index: 4; display: flex; gap: 14px;
+  }
+  .controls button {
+    width: 58px; height: 58px; border-radius: 50%;
+    background: rgba(8,10,9,.72); border: 1px solid rgba(212,175,105,.55);
+    color: #f4efe6; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; padding: 0;
+  }
+  .controls button svg { width: 26px; height: 26px; fill: currentColor; }
+  .controls button[aria-pressed="true"] { background: var(--gold); color: #1a1206; border-color: var(--gold); }
+  .controls button:hover { border-color: var(--gold); }
+
+  button:focus-visible, a:focus-visible {
+    outline: 3px solid var(--gold); outline-offset: 3px;
+  }
+
+  #hint {
+    position: absolute; left: 50%; bottom: calc(190px + env(safe-area-inset-bottom, 0px));
+    transform: translateX(-50%); z-index: 3;
+    background: rgba(0,0,0,.7); border: 1px solid rgba(255,255,255,.18);
+    padding: 9px 16px; border-radius: 999px; font-size: 13px; color: #e9e2d4;
+    transition: opacity .6s; pointer-events: none; white-space: nowrap;
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  #sheet {
+    position: absolute; inset: 0; z-index: 5; display: none;
+    background: rgba(6,8,7,.97); overflow-y: auto; padding: 26px 20px 40px;
+  }
+  #sheet.open { display: block; }
+  #sheet .top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  #sheet .top img { width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--gold); object-fit: cover; }
+  #sheet h2 { font-size: 19px; margin: 0; }
+  #sheet .handle { font-size: 13px; color: #9a9285; margin-top: 2px; }
+  #sheet p { color: #cfc7b8; font-size: 15px; line-height: 1.95; margin: 0 0 12px; }
+  #sheet .close {
+    display: block; width: 100%; margin-top: 18px; padding: 15px; border-radius: 12px;
+    background: var(--gold); color: #1a1206; border: 0; font-size: 16px; font-weight: 700; font-family: inherit;
+    cursor: pointer;
+  }
+  #sheet a { color: var(--gold); }
+  @media (orientation: landscape) {
+    #tv { object-fit: contain; }
+    .controls { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+    #hint { bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+  }
+</style>
+<link rel="canonical" href="https://hessuienamgad-beep.github.io/amgad-film/channel/">
+</head>
+<body>
+<main>
+  <video id="tv" src="https://amg-film.surge.sh/v/5aaa90f819/master.mp4" autoplay muted loop playsinline preload="auto"
+         aria-label="بث قناة دكتور أمجد — فيلم زي أختي كامل، يعمل على التكرار"></video>
+
+  <header>
+    <div class="who">
+      <div class="name">دكتور أمجد حسين</div>
+      <div class="sub"><span class="live"><i aria-hidden="true"></i>بث مستمر</span></div>
+    </div>
+    <img class="logo" src="/avatar.jpg" alt="صورة القناة">
+    <button id="info" type="button" aria-label="عن القناة والوصف">؟</button>
+  </header>
+
+  <div class="controls" role="group" aria-label="أدوات التحكم في البث">
+    <button id="pp" type="button" aria-label="إيقاف مؤقت">
+      <svg id="ppIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+    </button>
+    <button id="mm" type="button" aria-label="كتم الصوت" aria-pressed="false">
+      <svg id="mmIcon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9v6h4l5 4V5L8 9H4zM16.5 7.5l1.4-1.4 5 5-1.4 1.4zM16.5 13.9l1.4 1.4 5-5-1.4-1.4z"/></svg>
+    </button>
+  </div>
+
+  <div id="hint" aria-hidden="true">اضغط على الشاشة للصوت</div>
+  <p id="live" class="sr-only" role="status" aria-live="polite"></p>
+
+  <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="top">
+      <img src="/avatar.jpg" alt="">
+      <div>
+        <h2 id="sheetTitle">Dr Amgad Hussien</h2>
+        <div class="handle">@Dr.Amgad12</div>
+      </div>
+    </div>
+    <p>مرحباً بكم في قناة Dr. Amgad Hussein؛ منصة معرفية وفكرية وتربوية من رحاب قسم الدراسات الإسلامية بكلية الآداب — جامعة قنا، تهدف إلى بناء جيل واعٍ فكرياً وسلوكياً يجمع بين أصالة العلوم الشرعية ومتطلبات الواقع المعاصر. 🎓✨</p>
+    <p>نقدّم محتوىً متكاملاً يربط بين العمق العلمي وسلاسة الطرح:</p>
+    <p>🕌 العلوم الشرعية والفكرية: شروحات مؤصّلة في العقيدة الإسلامية، ومقارنة الأديان، والسيرة النبوية، والتاريخ الإسلامي، وفق منهج وسطي رصين (Islamic Creed, Comparative Religion, Seerah, Islamic History).</p>
+    <p>🌱 التربية وتطوير الذات: رؤى عملية في التربية الإيجابية، والذكاء العاطفي، وعلم النفس التربوي، وبناء الشخصية، ومهارات التفكير الواعي (Positive Parenting, Emotional Intelligence, Educational Psychology, Self-Development).</p>
+    <p>🤝 الأسرة والمجتمع: مناقشة قضايا الشباب، وبناء الأسرة، وفنون التعامل الاجتماعي بأسلوب يجمع بين الموعظة الحكيمة واللمسة الواقعية (Youth, Family, Social Awareness).</p>
+    <p>للتواصل واتساب 📞 01024847509</p>
+    <p style="margin-top:18px"><a href="https://wa.me/201024847509" rel="noopener">للتواصل عبر واتساب: 01024847509</a></p>
+    <button class="close" id="close" type="button">رجوع إلى البث</button>
+  </div>
+</main>
+
+<script>
+(function () {
+  var v = document.getElementById('tv');
+  var pp = document.getElementById('pp');
+  var ppIcon = document.getElementById('ppIcon');
+  var mm = document.getElementById('mm');
+  var mmIcon = document.getElementById('mmIcon');
+  var live = document.getElementById('live');
+  var hint = document.getElementById('hint');
+  var sheet = document.getElementById('sheet');
+  var info = document.getElementById('info');
+
+  var ICON_PAUSE = 'M6 5h4v14H6zm8 0h4v14h-4z';
+  var ICON_PLAY = 'M8 5v14l11-7z';
+  var ICON_MUTED = 'M4 9v6h4l5 4V5L8 9H4zM16.5 7.5l1.4-1.4 5 5-1.4 1.4zM16.5 13.9l1.4 1.4 5-5-1.4-1.4z';
+  var ICON_SOUND = 'M4 9v6h4l5 4V5L8 9H4zM16.2 7.8a6 6 0 010 8.4l-1.4-1.4a4 4 0 000-5.6zM19 5a10 10 0 010 14l-1.4-1.4a8 8 0 000-11.2z';
+
+  function announce(msg) { live.textContent = msg; }
+
+  function syncMute(announceIt) {
+    var m = v.muted;
+    mm.setAttribute('aria-pressed', m ? 'true' : 'false');
+    mm.setAttribute('aria-label', m ? 'إلغاء كتم الصوت' : 'كتم الصوت');
+    mmIcon.firstChild.setAttribute('d', m ? ICON_MUTED : ICON_SOUND);
+    if (announceIt) announce(m ? 'الصوت مكتوم' : 'الصوت مفتوح');
+  }
+
+  function syncPlay(announceIt) {
+    var paused = v.paused;
+    pp.setAttribute('aria-label', paused ? 'تشغيل' : 'إيقاف مؤقت');
+    ppIcon.firstChild.setAttribute('d', paused ? ICON_PLAY : ICON_PAUSE);
+    if (announceIt) announce(paused ? 'تم الإيقاف المؤقت' : 'تم التشغيل');
+  }
+
+  v.muted = true;
+  syncMute(false);
+  syncPlay(false);
+  var p = v.play(); if (p && p.catch) p.catch(function () { syncPlay(false); });
+
+  pp.addEventListener('click', function () {
+    if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+    else { v.pause(); }
+  });
+  mm.addEventListener('click', function () {
+    v.muted = !v.muted;
+    syncMute(true);
+  });
+
+  v.addEventListener('play', function () { syncPlay(true); });
+  v.addEventListener('pause', function () { syncPlay(true); });
+  v.addEventListener('volumechange', function () { syncMute(false); });
+
+  // tapping the picture is a shortcut for mute, never the only way
+  v.addEventListener('click', function () {
+    if (sheet.classList.contains('open')) return;
+    v.muted = !v.muted;
+    syncMute(true);
+    hint.textContent = v.muted ? 'الصوت مكتوم' : 'الصوت مفتوح';
+    hint.style.opacity = '1';
+    setTimeout(function () { hint.style.opacity = '0'; }, 2200);
+  });
+
+  // keyboard shortcuts on top of the buttons themselves
+  document.addEventListener('keydown', function (e) {
+    if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+    if (e.key === 'm' || e.key === 'M' || e.key === 'م') { mm.click(); }
+    if (e.key === ' ' && e.target === document.body) { e.preventDefault(); pp.click(); }
+  });
+
+  var lastFocus = null;
+  function openSheet() {
+    lastFocus = document.activeElement;
+    sheet.classList.add('open');
+    document.getElementById('close').focus();
+  }
+  function closeSheet() {
+    sheet.classList.remove('open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  info.addEventListener('click', openSheet);
+  document.getElementById('close').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && v.paused) { var r = v.play(); if (r && r.catch) r.catch(function () {}); }
+  });
+
+  setTimeout(function () { hint.style.opacity = '0'; }, 6000);
+})();
+</script>
+</body>
+</html>
