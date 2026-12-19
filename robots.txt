@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://hessuienamgad-beep.github.io/amgad-film/sitemap.xml
